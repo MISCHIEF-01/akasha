@@ -1,4 +1,4 @@
-# akasha
+# /// AKASHA ///
 
 A Linux radial menu process + network monitor for the terminal.
 
@@ -11,7 +11,7 @@ A Linux radial menu process + network monitor for the terminal.
   <img src="docs/netmenu2.gif" width="49%" alt="the network view with one host selected: its route and who's behind it">
 </p>
 
-## run it
+## RUN IT
 
 ```sh
 yay -S akasha        # Arch: from the AUR (akasha-git for the latest commit)
@@ -38,13 +38,13 @@ Needs Python 3.9+ (3.11+ for the config file). Optional extras that light up mor
 | `geoiplookup` | country for remote hosts, offline, when there's no `.mmdb` | `geoip` + `geoip-database` |
 | root | open files, ports, PSS memory and sockets for *other users'* processes | - |
 
-## contributing
+## CONTRIBUTE
 
 Issues and pull requests are welcome. Before sending one: `ruff format . && ruff check .` (settings
 in `pyproject.toml`) and `python3 tests/run_all.py`. If you change something visual, add a check
 that measures it on the screen - [tests/README.md](tests/README.md) shows how.
 
-## license
+## LICENSE
 
 MIT - see [LICENSE](LICENSE).
 
