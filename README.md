@@ -45,8 +45,7 @@ Needs Python 3.9+ (3.11+ for the config file). Optional extras that light up mor
 ## CONTRIBUTE
 
 Issues and pull requests are welcome. Before sending one: `ruff format . && ruff check .` (settings
-in `pyproject.toml`) and `python3 tests/run_all.py`. If you change something visual, add a check
-that measures it on the screen - [tests/README.md](tests/README.md) shows how.
+in `pyproject.toml`) and `python3 tests/run_all.py`.
 
 ## LICENSE
 
@@ -54,4 +53,4 @@ MIT - see [LICENSE](LICENSE).
 
 The gazetteer in `akasha/places.tsv.gz` is built from [OurAirports](https://ourairports.com) (public
 domain) and [GeoNames](https://www.geonames.org) (cities; CC BY 4.0). Facility addresses come from
-[PeeringDB](https://www.peeringdb.com), fetched by each install for its own use and not redistributed.
+[PeeringDB](https://www.peeringdb.com), The addresses are fetched by each install for its own use and not redistributed.
