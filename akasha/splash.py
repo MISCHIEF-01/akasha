@@ -18,27 +18,53 @@ SPLASH_ART = """\
                        ◢  ◤  ◥
 ˣ  ─ ┅ ─ ─┄ ┄  ─ ─  ◢  ◣  ◢  ◢"""
 
+TITLE = '''\
+      db          `7MMF' `YMM'           db           .M"""bgd     `7MMF'  `7MMF'          db
+     ;MM:           MM   .M'            ;MM:         ,MI    "Y       MM      MM           ;MM:
+    ,V^MM.          MM .d"             ,V^MM.        `MMb.           MM      MM          ,V^MM.
+   ,M  `MM          MMMMM.            ,M  `MM          `YMMNq.       MMmmmmmmMM         ,M  `MM
+   AbmmmqMA         MM  VMA           AbmmmqMA       .     `MM       MM      MM         AbmmmqMA
+  A'     VML        MM   `MM.        A'     VML      Mb     dM       MM      MM        A'     VML
+.AMA.   .AMMA.    .JMML.   MMb.    .AMA.   .AMMA.    P"Ybmmd"      .JMML.  .JMML.    .AMA.   .AMMA.'''.split("\n")
+TITLE_W = max(len(l) for l in TITLE)
+
 
 def splash(scr, app):
     """the loading box and its messages, then the root disc materializing. any key skips."""
     h, w = scr.getmaxyx()
     cy, cx = (h - 2) // 2, app.mid_x(w)
+    box_h = len(SPLASH_ART.split("\n"))
+    show_title = w >= TITLE_W + 2 and h >= box_h + len(TITLE) + 4
+    by = cy + (len(TITLE) + 1) // 2 if show_title else cy
+    tx = min(max(0, cx - TITLE_W // 2), w - TITLE_W - 1)
 
     def wait(sec):
         scr.refresh()
         scr.timeout(int(sec * 1000))
         return scr.getch() != -1
 
-    def art(msg, glitch=0.0):
-        """the frame in the structure color, and only the message inside it in its own"""
+    def layout():
+        """every line of the splash as (y, x, text): the title, a blank row, then the box"""
+        box = SPLASH_ART.format(msg=" " * 25).split("\n")
+        top = by - len(box) // 2
+        out = [(top - len(TITLE) - 1 + i, tx, l) for i, l in enumerate(TITLE)] if show_title else []
+        return out + [(top + i, cx - 15, l) for i, l in enumerate(box)]
+
+    def noise(l, glitch):
+        return "".join(c if (c == " " or random.random() > glitch) else random.choice("x░X?!") for c in l)
+
+    def art(msg, glitch=0.0, reach=None):
+        """the frame in the structure color, and only the message inside it in its own. reach: only the
+        rows that far from the middle bar are drawn yet, the outermost of them still settling"""
         scr.erase()
-        lines = SPLASH_ART.format(msg=" " * len(msg)).split("\n")
-        top = cy - len(lines) // 2
-        for i, l in enumerate(lines):
-            if glitch:
-                l = "".join(c if (c == " " or random.random() > glitch) else random.choice("x░X?!") for c in l)
-            put(scr, top + i, cx - 15, l, C["struct"])
+        for y, x, l in layout():
+            d = abs(y - by)
+            if reach is not None and d > reach:
+                continue
+            g = max(glitch, 0.45) if d == reach else glitch
+            put(scr, y, x, noise(l, g) if g else l, C["struct"])
         row = next(i for i, l in enumerate(SPLASH_ART.split("\n")) if "{msg}" in l)
+        top = by - len(SPLASH_ART.split("\n")) // 2
         put(scr, top + row, cx - 15 + SPLASH_ART.split("\n")[row].index("{msg}"), msg, C["white"] | curses.A_BOLD)
 
     for wd in (1, 3, 5, 7, 11, 17, 21, 27, 29):
@@ -48,10 +74,17 @@ def splash(scr, app):
             else ["╔" + " " * (wd - 2) + "╗", "║" + "═" * (wd - 2) + "║", "╚" + " " * (wd - 2) + "╝"]
         )
         for i, r in enumerate(rows):
-            put(scr, cy - 1 + i, cx - len(r) // 2, r, C["struct"])
+            put(scr, by - 1 + i, cx - len(r) // 2, r, C["struct"])
         if wait(0.07):
             return
-    if wait(0.6):
+    if wait(0.35):
+        return
+    for reach in range(1, max(abs(y - by) for y, _, _ in layout()) + 1):
+        art(" " * 25, reach=reach)
+        if wait(0.04):
+            return
+    art(" " * 25)
+    if wait(0.15):
         return
 
     target = "initializing process dive"
