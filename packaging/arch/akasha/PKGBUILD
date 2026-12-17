@@ -16,7 +16,7 @@ optdepends=(
   'nvidia-utils: GPU stats and per-process GPU use'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('74845cc77a05642904a73393ed4758898c608e2f82531a2d4c13885ee8fb40d2')
 
 build() {
   cd "$_name-$pkgver"

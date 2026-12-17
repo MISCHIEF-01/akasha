@@ -15,6 +15,6 @@ pkgbase = akasha
 	optdepends = geoip: offline country lookups (geoiplookup)
 	optdepends = nvidia-utils: GPU stats and per-process GPU use
 	source = akasha-0.9.1.tar.gz::https://github.com/MISCHIEF-01/akasha/archive/refs/tags/v0.9.1.tar.gz
-	sha256sums = SKIP
+	sha256sums = 74845cc77a05642904a73393ed4758898c608e2f82531a2d4c13885ee8fb40d2
 
 pkgname = akasha
