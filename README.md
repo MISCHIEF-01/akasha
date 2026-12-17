@@ -15,15 +15,19 @@ A Linux radial menu process + network monitor for the terminal.
 ## RUN IT
 
 ```sh
-yay -S akasha        # Arch: from the AUR (akasha-git for the latest commit)
-pipx install .       # anywhere else: puts `akasha` on your PATH
-./bin/akasha         # or straight from a checkout, nothing to install
+pipx install git+https://github.com/MISCHIEF-01/akasha   # puts `akasha` on your PATH
 akasha --help
 ```
 
-Any AUR helper works (`paru -S akasha`), or build it by hand: `git clone
-https://aur.archlinux.org/akasha.git && cd akasha && makepkg -si`. The packages live in
-[packaging/arch](packaging/arch).
+Or run it straight from a checkout, nothing to install:
+
+```sh
+git clone https://github.com/MISCHIEF-01/akasha && cd akasha
+./bin/akasha
+```
+
+On Arch you can build a package from the checkout: `cd packaging/arch/akasha-git && makepkg -si`. It isn't on
+the AUR yet: new AUR accounts are on hold while Arch deals with a malicious-package incident.
 
 Needs Python 3.9+ (3.11+ for the config file). Optional extras that light up more features:
 
