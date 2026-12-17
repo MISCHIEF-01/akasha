@@ -1,7 +1,7 @@
 # Maintainer: Mischief <m1sch1ef at pm dot me>
 pkgname=akasha
 _name=akasha
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="A radial process and network monitor for the terminal"
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=(
   'nvidia-utils: GPU stats and per-process GPU use'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f5befc8e6fede79223444924d3f075cc026e9f0b3527f7d3e9ab4642abe44a79')
+sha256sums=('SKIP')
 
 build() {
   cd "$_name-$pkgver"

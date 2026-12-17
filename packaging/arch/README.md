@@ -21,7 +21,7 @@ cd aur-akasha
 updpkgsums                          # real sha256 of the release tarball, in place of SKIP
 makepkg --printsrcinfo > .SRCINFO
 makepkg -si                         # build and install it once yourself
-git add PKGBUILD .SRCINFO && git commit -m "akasha 0.9.0" && git push
+git add PKGBUILD .SRCINFO && git commit -m "akasha 0.9.1" && git push
 ```
 
 The `-git` package is the same, minus `updpkgsums` (its source is the repo itself).
