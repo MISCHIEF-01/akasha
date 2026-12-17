@@ -26,8 +26,7 @@ git clone https://github.com/MISCHIEF-01/akasha && cd akasha
 ./bin/akasha
 ```
 
-On Arch you can build a package from the checkout: `cd packaging/arch/akasha-git && makepkg -si`. It isn't on
-the AUR yet: new AUR accounts are on hold while Arch deals with a malicious-package incident.
+On Arch you can build a package from the checkout: `cd packaging/arch/akasha-git && makepkg -si`.
 
 Needs Python 3.9+ (3.11+ for the config file). Optional extras that light up more features:
 
