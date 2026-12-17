@@ -1,5 +1,17 @@
-# /// AKASHA ///
-
+```
+          ___________________________________________________________________________________________________
+      
+                db          `7MMF' `YMM'           db           .M"""bgd     `7MMF'  `7MMF'          db      
+               ;MM:           MM   .M'            ;MM:         ,MI    "Y       MM      MM           ;MM:     
+              ,V^MM.          MM .d"             ,V^MM.        `MMb.           MM      MM          ,V^MM.    
+             ,M  `MM          MMMMM.            ,M  `MM          `YMMNq.       MMmmmmmmMM         ,M  `MM    
+             AbmmmqMA         MM  VMA           AbmmmqMA       .     `MM       MM      MM         AbmmmqMA   
+            A'     VML        MM   `MM.        A'     VML      Mb     dM       MM      MM        A'     VML  
+          .AMA.   .AMMA.    .JMML.   MMb.    .AMA.   .AMMA.    P"Ybmmd"      .JMML.  .JMML.    .AMA.   .AMMA.
+      
+          ___________________________________________________________________________________________________
+```                                                                                                   
+<h2 style="text-align:center;">AKASHA</h2>                                                                                             
 A Linux radial menu process + network monitor for the terminal.
 
 <p align="center">
