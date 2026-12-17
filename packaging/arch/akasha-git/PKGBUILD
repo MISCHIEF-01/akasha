@@ -1,0 +1,47 @@
+# Maintainer: Mischief <m1sch1ef at pm dot me>
+pkgname=akasha-git
+_name=akasha
+pkgver=0.9.0.r0.g0000000
+pkgrel=1
+pkgdesc="A radial process and network monitor for the terminal (latest from git)"
+arch=('any')
+url="https://github.com/MISCHIEF-01/akasha"
+license=('MIT')
+depends=('python')
+makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+optdepends=(
+  'traceroute: faster route tracing in the network view (tracepath is the fallback)'
+  'nmap: LAN sweep and port scan'
+  'geoip: offline country lookups (geoiplookup)'
+  'nvidia-utils: GPU stats and per-process GPU use'
+)
+provides=('akasha')
+conflicts=('akasha')
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_name"
+  if desc=$(git describe --long --tags --abbrev=7 2>/dev/null); then
+    sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' <<<"$desc"  # v0.9.0-12-gabc1234 -> 0.9.0.r12.gabc1234
+  else  # no tag yet
+    printf "0.9.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  fi
+}
+
+build() {
+  cd "$_name"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$_name"
+  AKASHA_CONFIG=/nonexistent python -m akasha --check-config >/dev/null
+}
+
+package() {
+  cd "$_name"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+}

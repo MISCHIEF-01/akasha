@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "akasha"
+version = "0.9.0"
+description = "a radial process + network monitor for the terminal"
+readme = "README.md"
+requires-python = ">=3.9"   # 3.11+ for the config file (tomllib); older pythons run on defaults
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Environment :: Console :: Curses",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Homepage = "https://github.com/MISCHIEF-01/akasha"
+Repository = "https://github.com/MISCHIEF-01/akasha"
+Issues = "https://github.com/MISCHIEF-01/akasha/issues"
+
+[project.scripts]
+akasha = "akasha.__main__:main"
+
+[tool.setuptools]
+packages = ["akasha"]
+
+[tool.setuptools.package-data]
+akasha = ["places.tsv.gz"]  # the offline gazetteer (tools/build_places.py)
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B"]
+ignore = [
+    "E731",   # a short lambda bound to a name reads fine
+    "E741",   # `l` for a line is used throughout
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["akasha"]

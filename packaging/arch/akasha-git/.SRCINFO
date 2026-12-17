@@ -1,0 +1,23 @@
+pkgbase = akasha-git
+	pkgdesc = A radial process and network monitor for the terminal (latest from git)
+	pkgver = 0.9.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/MISCHIEF-01/akasha
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	optdepends = traceroute: faster route tracing in the network view (tracepath is the fallback)
+	optdepends = nmap: LAN sweep and port scan
+	optdepends = geoip: offline country lookups (geoiplookup)
+	optdepends = nvidia-utils: GPU stats and per-process GPU use
+	provides = akasha
+	conflicts = akasha
+	source = git+https://github.com/MISCHIEF-01/akasha.git
+	sha256sums = SKIP
+
+pkgname = akasha-git
